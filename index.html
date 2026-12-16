@@ -98,7 +98,6 @@
           <div class="video-wrap">
             <video
               autoplay
-              controls=""
               data-video="videos/human-human.mp4"
               loop
               muted
@@ -114,7 +113,6 @@
           <div class="video-wrap">
             <video
               autoplay
-              controls=""
               data-video="videos/mixed.mp4"
               loop
               muted
@@ -130,7 +128,6 @@
           <div class="video-wrap">
             <video
               autoplay
-              controls=""
               data-video="videos/robot-robot.mp4"
               loop
               muted
@@ -147,7 +144,6 @@
       <div class="video-wrap intro-video">
         <video
           autoplay
-          controls=""
           data-video="videos/overview.mp4"
           muted
           playsinline=""
@@ -190,7 +186,6 @@
           <div class="video-wrap">
             <video
               autoplay
-              controls=""
               data-video="videos/pick-place.mp4"
               loop
               muted
@@ -207,7 +202,6 @@
           <div class="video-wrap">
             <video
               autoplay
-              controls=""
               data-video="videos/fold.mp4"
               loop
               muted
@@ -224,7 +218,6 @@
           <div class="video-wrap">
             <video
               autoplay
-              controls=""
               data-video="videos/insertion.mp4"
               loop
               muted
@@ -299,7 +292,6 @@
           <div class="video-wrap">
             <video
               autoplay
-              controls=""
               data-video="videos/collaboration-pick-place.mp4"
               loop
               muted
@@ -315,7 +307,6 @@
           <div class="video-wrap">
             <video
               autoplay
-              controls=""
               data-video="videos/collaboration-fold.mp4"
               loop
               muted
@@ -331,7 +322,6 @@
           <div class="video-wrap">
             <video
               autoplay
-              controls=""
               data-video="videos/collaboration-insertion.mp4"
               loop
               muted
@@ -396,6 +386,28 @@
       }
       if (v.hasAttribute('autoplay')) {
         v.play().catch(() => {});
+      }
+
+      // Controls stay off until the viewer hovers, focuses, or taps the video.
+      v.controls = false;
+      v.tabIndex = 0;
+      if (!wrap) return;
+      const showControls = () => {
+        v.controls = true;
+      };
+      const hideControls = () => {
+        if (wrap.matches(':hover') || wrap.contains(document.activeElement)) return;
+        v.controls = false;
+      };
+      if (window.matchMedia('(hover: hover)').matches) {
+        wrap.addEventListener('pointerenter', showControls);
+        wrap.addEventListener('pointerleave', hideControls);
+        wrap.addEventListener('focusin', showControls);
+        wrap.addEventListener('focusout', hideControls);
+      } else {
+        wrap.addEventListener('click', () => {
+          if (!v.controls) v.controls = true;
+        });
       }
     });
   </script>
